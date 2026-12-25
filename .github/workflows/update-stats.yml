@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -25,6 +27,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats.json
-          git diff --staged --quiet || git commit -m "chore: update player stats"
-          git push
+          if [ -f stats.json ]; then
+            git add stats.json
+            git diff --staged --quiet || git commit -m "chore: update player stats"
+            git push origin HEAD:main
+          else
+            echo "stats.json non généré (normal si aucun api_id renseigné)."
+          fi
