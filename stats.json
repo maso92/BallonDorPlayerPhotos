@@ -10,6 +10,14 @@
       "goals": 19,
       "assists": 16,
       "rating": "7.58"
+    },
+    "mbappe": {
+      "club": "Paris Saint Germain",
+      "position": "Attacker",
+      "appearances": 74,
+      "goals": 52,
+      "assists": 10,
+      "rating": "7.52"
     }
   }
 }
