@@ -27,7 +27,7 @@ PLAYERS = {
     "mane": {"api_id": 0, "name": "Sadio Mané"},
     "marquinhos": {"api_id": 0, "name": "Marquinhos"},
     "lautaro_martinez": {"api_id": 0, "name": "Lautaro Martínez"},
-    "mbappe": {"api_id": 0, "name": "Kylian Mbappé"},
+ "mbappe": {"api_id": 278, "name": "Kylian Mbappé"},
     "nuno_mendes": {"api_id": 0, "name": "Nuno Mendes"},
     "messi": {"api_id": 0, "name": "Lionel Messi"},
     "joao_neves": {"api_id": 0, "name": "João Neves"},
