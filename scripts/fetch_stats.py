@@ -12,7 +12,7 @@ BASE_URL = "https://v3.football.api-sports.io"
 
 # Remplace 0 par les vrais IDs API-Football v3 (ex: 2 ou 3 joueurs pour tester)
 PLAYERS = {
-    "bellingham": {"api_id": 0, "name": "Jude Bellingham"},
+   "bellingham": {"api_id": 129718, "name": "Jude Bellingham"},
     "cubarsi": {"api_id": 0, "name": "Pau Cubarsí"},
     "cucurella": {"api_id": 0, "name": "Marc Cucurella"},
     "dembele": {"api_id": 0, "name": "Ousmane Dembélé"},
