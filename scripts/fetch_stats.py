@@ -7,10 +7,10 @@ import urllib.request
 from datetime import datetime, timezone
 
 API_KEY = os.environ.get("API_FOOTBALL_KEY", "").strip()
-SEASON = os.environ.get("SEASON", "2025").strip()
+SEASON = os.environ.get("SEASON", "2026").strip()
 BASE_URL = "https://v3.football.api-sports.io"
 
-# Mets les vrais IDs API-Football pour tester (ex: 2 ou 3 joueurs d'abord)
+# Remplace 0 par les vrais IDs API-Football v3 (ex: 2 ou 3 joueurs pour tester)
 PLAYERS = {
     "bellingham": {"api_id": 0, "name": "Jude Bellingham"},
     "cubarsi": {"api_id": 0, "name": "Pau Cubarsí"},
@@ -119,14 +119,12 @@ def main() -> None:
     if not API_KEY:
         raise RuntimeError("API_FOOTBALL_KEY manquante")
 
+    active_players = [(pid, meta) for pid, meta in PLAYERS.items() if meta.get("api_id")]
     output_players = {}
     fetched_count = 0
 
-    for player_id, meta in PLAYERS.items():
-        api_id = meta["api_id"]
-        if not api_id:
-            continue
-
+    for idx, (player_id, meta) in enumerate(active_players):
+        api_id = int(meta["api_id"])
         stat = fetch_player_season(api_id, SEASON)
         if stat:
             output_players[player_id] = stat
@@ -135,7 +133,8 @@ def main() -> None:
         else:
             print(f"[SKIP] Pas de stats pour {meta['name']} (id={api_id})")
 
-        time.sleep(7)
+        if idx < len(active_players) - 1:
+            time.sleep(7)
 
     if fetched_count == 0:
         print("[ABORT] Aucune stat récupérée, stats.json non modifié.")
